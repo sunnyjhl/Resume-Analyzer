@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer | ATS Score Checker</title>
+    <link rel="stylesheet" href="ra.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-file-alt"></i>
+                <span>Resume Analyzer</span>
+            </div>
+            <p class="tagline">AI-Powered ATS Score Checker for Software Developers</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-upload"></i> Upload Your Resume</h2>
+                    <p class="card-description">Paste your resume text below or upload a file to get your ATS compatibility score</p>
+                    
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="resumeInput" 
+                            placeholder="Paste your resume text here...
+
+Example:
+JOHN DOE
+Software Developer
+
+Skills: Python, JavaScript, React, Node.js, AWS, Docker
+
+Experience:
+- Senior Software Developer at Tech Company (2020-Present)
+- Full Stack Developer at Startup Inc (2018-2020)
+
+Education:
+- Bachelor of Science in Computer Science
+
+Projects:
+- Built REST APIs using Python and Flask
+- Developed responsive web applications with React"
+                            rows="12"
+                        ></textarea>
+                        <div class="textarea-footer">
+                            <span id="charCount">0 characters</span>
+                            <span id="wordCount">0 words</span>
+                        </div>
+                    </div>
+
+                    <div class="file-upload">
+                        <label for="fileInput" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Or upload a file (.txt)</span>
+                        </label>
+                        <input type="file" id="fileInput" accept=".txt,.md" hidden>
+                        <p id="fileName" class="file-name"></p>
+                    </div>
+
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <span class="btn-text">Analyze Resume</span>
+                        <span class="btn-icon"><i class="fas fa-search"></i></span>
+                        <div class="btn-loader"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <div class="card result-card">
+                    <h2><i class="fas fa-chart-pie"></i> Analysis Results</h2>
+                    
+                    <!-- Score Circle -->
+                    <div class="score-container">
+                        <div class="score-circle">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring-bg" cx="100" cy="100" r="85"/>
+                                <circle class="progress-ring-fill" cx="100" cy="100" r="85"/>
+                            </svg>
+                            <div class="score-value">
+                                <span id="scoreNumber">0</span>
+                                <span class="score-label">%</span>
+                            </div>
+                        </div>
+                        <div class="score-category" id="scoreCategory">-</div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-key"></i>
+                            <span class="stat-value" id="matchedKeywords">0</span>
+                            <span class="stat-label">Keywords Matched</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-align-left"></i>
+                            <span class="stat-value" id="wordCount">0</span>
+                            <span class="stat-label">Words</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-percentage"></i>
+                            <span class="stat-value" id="keywordDensity">0%</span>
+                            <span class="stat-label">Keyword Density</span>
+                        </div>
+                    </div>
+
+                    <!-- Keywords Found -->
+                    <div class="keywords-section">
+                        <h3><i class="fas fa-check-circle"></i> Keywords Found</h3>
+                        <div class="keywords-list" id="keywordsFound">
+                            <span class="keyword-tag">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Missing Keywords -->
+                    <div class="missing-section">
+                        <h3><i class="fas fa-exclamation-circle"></i> Recommended Keywords</h3>
+                        <p class="missing-hint">Add these keywords to improve your score:</p>
+                        <div class="keywords-list" id="missingKeywords">
+                            <span class="keyword-tag missing">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Tips Section -->
+                    <div class="tips-section">
+                        <h3><i class="fas fa-lightbulb"></i> Tips to Improve</h3>
+                        <ul id="tipsList">
+                            <li>Add more relevant technical skills</li>
+                            <li>Include action verbs in your experience descriptions</li>
+                            <li>Quantify your achievements with numbers</li>
+                            <li>Ensure your resume is 300-1000 words</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Resume Analyzer &copy; 2024 | ATS Score Checker for Software Developers</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <p>Analyzing your resume...</p>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="toast" id="errorToast">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">Error message here</span>
+    </div>
+
+    <script src="ra.js"></script>
+</body>
+</html>
